@@ -80,8 +80,8 @@ function MonetaryAmountInput({
     ? "\\d*"
     : `\\d{0,${ACCOUNTING_PRECISION}}`;
   const pattern = allowNegative
-    ? `^-?\\d*\\.?${fractionPattern}$`
-    : `^\\d*\\.?${fractionPattern}$`;
+    ? `^-?\\d*(?:\\.${fractionPattern})?$`
+    : `^\\d*(?:\\.${fractionPattern})?$`;
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
